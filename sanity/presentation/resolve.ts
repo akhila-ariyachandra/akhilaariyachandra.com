@@ -24,17 +24,21 @@ export const resolve: PresentationPluginOptions["resolve"] = {
         archived: "archived",
       },
       resolve: (doc) => {
-        const { title, slug, archived } = z
+        // `doc` is null while the document is loading, and unset fields are null
+        const parsed = z
           .object({
-            title: z.string().optional(),
-            slug: z.string().optional(),
-            archived: z.boolean().optional(),
+            title: z.string().nullish(),
+            slug: z.string().nullish(),
+            archived: z.boolean().nullish(),
           })
+          .nullable()
           .parse(doc);
 
-        if (!slug) {
+        if (!parsed?.slug) {
           return null;
         }
+
+        const { title, slug, archived } = parsed;
 
         return {
           locations: archived
