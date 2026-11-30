@@ -42,7 +42,7 @@ export const generateMetadata = async ({
     notFound();
   }
 
-  return {
+  const metadata: Metadata = {
     title: post.title,
     description: post.description,
     openGraph: {
@@ -61,6 +61,15 @@ export const generateMetadata = async ({
       url: new URL(PRODUCTION_URL),
     },
   };
+
+  if (post.notIndexed) {
+    metadata.robots = {
+      index: false,
+      follow: false,
+    };
+  }
+
+  return metadata;
 };
 
 const BlogPostPage = async (props: PageProps<"/blog/[slug]">) => {
