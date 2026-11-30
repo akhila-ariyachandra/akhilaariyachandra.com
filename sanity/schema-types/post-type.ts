@@ -59,6 +59,16 @@ export const postType = defineType({
         "Hide the post from the main blog and prevent it from being indexed",
     }),
     defineField({
+      name: "notIndexed",
+      title: "Not Indexed",
+      type: "boolean",
+      validation: (Rule) => Rule.required(),
+      initialValue: false,
+      readOnly: ({ document }) => document?.archived === true,
+      description:
+        "Prevent the post from being indexed by search engines (e.g. Google)",
+    }),
+    defineField({
       name: "content",
       title: "Content",
       type: "array",
