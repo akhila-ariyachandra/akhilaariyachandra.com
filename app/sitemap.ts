@@ -16,12 +16,10 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
     client.fetch(HOME_PAGE_UPDATED_AT_QUERY),
   ]);
 
-  const posts = postsData
-    .filter((post) => !post.notIndexed)
-    .map((post) => ({
-      url: `${PRODUCTION_URL}/blog/${post.slug.current}`,
-      lastModified: post._updatedAt,
-    }));
+  const posts = postsData.map((post) => ({
+    url: `${PRODUCTION_URL}/blog/${post.slug.current}`,
+    lastModified: post._updatedAt,
+  }));
 
   return [
     {
