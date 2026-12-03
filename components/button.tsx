@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from "@/lib/cva.config";
+import { Button as ButtonPrimitive } from "@ui-sdk/react/button";
 import { cn } from "cn";
 import { type ComponentProps } from "react";
 
@@ -17,15 +18,19 @@ export const buttonVariants = cva({
 });
 
 export const Button = ({
-  type = "button",
   className,
   size = "default",
   ...delegated
-}: ComponentProps<"button"> & VariantProps<typeof buttonVariants>) => {
+}: Omit<ComponentProps<typeof ButtonPrimitive>, "className"> & {
+  className?: string;
+} & VariantProps<typeof buttonVariants>) => {
   return (
-    <button
-      type={type}
-      className={cn(buttonVariants({ size }), className)}
+    <ButtonPrimitive
+      className={cn(
+        buttonVariants({ size }),
+        "data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:cursor-wait",
+        className,
+      )}
       {...delegated}
     />
   );
