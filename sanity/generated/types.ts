@@ -15,6 +15,34 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: sanity/generated/schema.json
+export type Summarize = {
+  jobId?: string;
+  completedAt?: number;
+  title?: string;
+  description?: string;
+  tags?: Array<string>;
+};
+
+export type AnalyzeStructure = {
+  jobId?: string;
+  completedAt?: number;
+  title?: string;
+  summary?: string;
+  tags?: Array<string>;
+};
+
+export type Moderate = {
+  jobId?: string;
+  completedAt?: number;
+  exceedsThreshold?: boolean;
+  maxScores?: MaxScores;
+};
+
+export type MaxScores = {
+  sexual?: number;
+  violence?: number;
+};
+
 export type Link = {
   _type: "link";
   url: string;
@@ -300,6 +328,44 @@ export type PersonalInfo = {
   }>;
 };
 
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
+};
+
 export type Code = {
   _type: "code";
   language?: string;
@@ -320,6 +386,29 @@ export type MuxVideoAsset = {
   filename?: string;
   thumbTime?: number;
   data?: MuxAssetData;
+  robotsJobs?: Array<
+    {
+      _key: string;
+    } & MuxRobotsJob
+  >;
+  robotsOutputs?: MuxRobotsOutputs;
+  robotsDirectiveRuns?: Array<
+    {
+      _key: string;
+    } & MuxRobotsDirectiveRun
+  >;
+  robotsPendingCreates?: Array<
+    {
+      _key: string;
+    } & MuxRobotsPendingCreate
+  >;
+};
+
+export type MuxRobotsOutputs = {
+  _type: "mux.robotsOutputs";
+  summarize?: Summarize;
+  analyzeStructure?: AnalyzeStructure;
+  moderate?: Moderate;
 };
 
 export type MuxAssetData = {
@@ -339,6 +428,7 @@ export type MuxAssetData = {
   max_stored_frame_rate?: number;
   mp4_support?: string;
   max_resolution_tier?: string;
+  thumbnail_time?: number;
   tracks?: Array<
     {
       _key: string;
@@ -351,6 +441,38 @@ export type MuxAssetData = {
   >;
   static_renditions?: MuxStaticRenditions;
   master?: MuxMasterFile;
+};
+
+export type MuxRobotsPendingCreate = {
+  _type: "mux.robotsPendingCreate";
+  requestId?: string;
+  kind?: string;
+  workflow?: string;
+  directiveId?: string;
+  requestedAt?: number;
+  apiVersion?: string;
+};
+
+export type MuxRobotsDirectiveRun = {
+  _type: "mux.robotsDirectiveRun";
+  runId?: string;
+  directiveId?: string;
+  status?: string;
+  startedAt?: number;
+  completedAt?: number;
+  jobIds?: Array<string>;
+};
+
+export type MuxRobotsJob = {
+  _type: "mux.robotsJob";
+  id?: string;
+  workflow?: string;
+  status?: string;
+  created_at?: number;
+  updated_at?: number;
+  units_consumed?: number;
+  error?: string;
+  thumbnailApplied?: boolean;
 };
 
 export type MuxMasterFile = {
@@ -530,6 +652,10 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | Summarize
+  | AnalyzeStructure
+  | Moderate
+  | MaxScores
   | Link
   | CompanyReference
   | TechnologyReference
@@ -545,9 +671,15 @@ export type AllSanitySchemaTypes =
   | Slug
   | SanityFileAssetReference
   | PersonalInfo
+  | SanityReleaseMetadata
+  | SystemRelease
   | Code
   | MuxVideoAsset
+  | MuxRobotsOutputs
   | MuxAssetData
+  | MuxRobotsPendingCreate
+  | MuxRobotsDirectiveRun
+  | MuxRobotsJob
   | MuxMasterFile
   | MuxStaticRenditions
   | MuxStaticRenditionFile
@@ -846,6 +978,22 @@ export type POST_BY_SLUG_QUERY_RESULT = {
             filename?: string;
             thumbTime?: number;
             data?: MuxAssetData;
+            robotsJobs?: Array<
+              {
+                _key: string;
+              } & MuxRobotsJob
+            >;
+            robotsOutputs?: MuxRobotsOutputs;
+            robotsDirectiveRuns?: Array<
+              {
+                _key: string;
+              } & MuxRobotsDirectiveRun
+            >;
+            robotsPendingCreates?: Array<
+              {
+                _key: string;
+              } & MuxRobotsPendingCreate
+            >;
           } | null;
         };
         autoplay: boolean;
@@ -915,8 +1063,7 @@ export type RESUME_QUERY_RESULT = {
 } | null;
 
 // Query TypeMap
-import "@sanity/client";
-declare module "@sanity/client" {
+declare global {
   interface SanityQueries {
     '*[_type == "job"] | order(duration.start desc) {\n  ...,\n  company ->,\n  technologies[] ->\n}': CAREERS_QUERY_RESULT;
     '*[_type == "post" && archived == $archived] | order(posted desc)': POSTS_QUERY_RESULT;
@@ -925,4 +1072,8 @@ declare module "@sanity/client" {
     '*[_type in ["personalInfo", "job", "company", "technology"]]._updatedAt': HOME_PAGE_UPDATED_AT_QUERY_RESULT;
     '*[_type == "personalInfo"][0] {\n  "url": resume.asset->url,\n  "filename": resume.asset->originalFilename\n}': RESUME_QUERY_RESULT;
   }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
 }
