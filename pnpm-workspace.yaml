@@ -17,5 +17,12 @@ overrides:
 permissions:
   "@tanstack/highlight":
     skills: true
+  "@ui-sdk/core":
+    skills: true
   varlock:
     skills: true
+
+skills:
+  dirs:
+    - .agents/skills
+    - .claude/skills

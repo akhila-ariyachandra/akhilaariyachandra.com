@@ -3,6 +3,7 @@
 /extend-language-support
 /integrate-framework-code-blocks
 /integrate-markdown-pipelines
+/pnpm-@ui-sdk+core-ui-sdk
 /pnpm-varlock-varlock
 /theme-and-annotate-code
 # pnpm end
