@@ -68,13 +68,9 @@ export default defineConfig(
     },
   },
   nextVitals,
-  {
-    extends: [
-      eslintReact.configs["strict-type-checked"],
-      eslintReact.configs["disable-conflict-eslint-plugin-react"],
-      eslintReact.configs["disable-conflict-eslint-plugin-react-hooks"],
-    ],
-  },
+  eslintReact.configs["strict-type-checked"],
+  eslintReact.configs["disable-conflict-eslint-plugin-react"],
+  eslintReact.configs["disable-conflict-eslint-plugin-react-hooks"],
   {
     files: ["**/*.{js,cjs,mjs}"],
     extends: [
