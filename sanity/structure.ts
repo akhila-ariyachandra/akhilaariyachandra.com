@@ -5,7 +5,7 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title("Portfolio")
     .items([
-      S.listItem().singleton("personalInfo").title("Personal Info"),
+      S.listItem().singleton("personalInfo"),
       S.divider(),
       S.documentTypeListItem("post").title("Blog"),
       S.divider(),
