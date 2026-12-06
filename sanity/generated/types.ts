@@ -1007,9 +1007,9 @@ export type POST_BY_SLUG_QUERY_RESULT = {
 
 // Source: sanity/lib/queries.ts
 // Variable: PERSONAL_INFO_QUERY
-// Query: *[_type == "personalInfo"][0] {  ...,  "resume": resume.asset->url }
+// Query: *[_type == "personalInfo" && _id == "personalInfo"][0] {  ...,  "resume": resume.asset->url }
 export type PERSONAL_INFO_QUERY_RESULT = {
-  _id: string;
+  _id: "personalInfo";
   _type: "personalInfo";
   _createdAt: string;
   _updatedAt: string;
@@ -1056,7 +1056,7 @@ export type HOME_PAGE_UPDATED_AT_QUERY_RESULT = Array<string>;
 
 // Source: sanity/lib/queries.ts
 // Variable: RESUME_QUERY
-// Query: *[_type == "personalInfo"][0] {  "url": resume.asset->url,  "filename": resume.asset->originalFilename}
+// Query: *[_type == "personalInfo" && _id == "personalInfo"][0] {  "url": resume.asset->url,  "filename": resume.asset->originalFilename}
 export type RESUME_QUERY_RESULT = {
   url: string | null;
   filename: string | null;
@@ -1068,9 +1068,9 @@ declare global {
     '*[_type == "job"] | order(duration.start desc) {\n  ...,\n  company ->,\n  technologies[] ->\n}': CAREERS_QUERY_RESULT;
     '*[_type == "post" && archived == $archived] | order(posted desc)': POSTS_QUERY_RESULT;
     '\n  *[_type == "post" && slug.current == $slug && archived == $archived][0]{\n    ...,\n    content[]{\n      ...,\n      _type == "video" => {\n        video {\n          ...,\n          asset->,\n        }\n      }\n    }\n  }\n': POST_BY_SLUG_QUERY_RESULT;
-    '*[_type == "personalInfo"][0] {\n  ...,\n  "resume": resume.asset->url \n}': PERSONAL_INFO_QUERY_RESULT;
+    '*[_type == "personalInfo" && _id == "personalInfo"][0] {\n  ...,\n  "resume": resume.asset->url \n}': PERSONAL_INFO_QUERY_RESULT;
     '*[_type in ["personalInfo", "job", "company", "technology"]]._updatedAt': HOME_PAGE_UPDATED_AT_QUERY_RESULT;
-    '*[_type == "personalInfo"][0] {\n  "url": resume.asset->url,\n  "filename": resume.asset->originalFilename\n}': RESUME_QUERY_RESULT;
+    '*[_type == "personalInfo" && _id == "personalInfo"][0] {\n  "url": resume.asset->url,\n  "filename": resume.asset->originalFilename\n}': RESUME_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

@@ -6,7 +6,7 @@
 
 import { codeInput } from "@sanity/code-input";
 import { visionTool } from "@sanity/vision";
-import { defineConfig } from "sanity";
+import { defineConfig, defineSingleton } from "sanity";
 import { media } from "sanity-plugin-media";
 import { muxInput } from "sanity-plugin-mux-input";
 import { presentationTool } from "sanity/presentation";
@@ -40,6 +40,12 @@ export default defineConfig({
     codeInput(),
   ],
   document: {
-    singletons: ["personalInfo"],
+    singletons: [
+      defineSingleton({
+        documentId: "personalInfo",
+        schemaType: "personalInfo",
+        title: "Personal Info",
+      }),
+    ],
   },
 });
