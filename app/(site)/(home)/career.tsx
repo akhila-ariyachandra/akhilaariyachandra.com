@@ -47,7 +47,7 @@ const CachedCareer = async ({ perspective, stega }: DynamicFetchOptions) => {
   });
 
   return (
-    <section className="my-10 space-y-4 neobrutalism-container p-3 sm:my-20 sm:space-y-8 sm:p-4">
+    <section className="my-6 space-y-4 neobrutalism-container p-3 sm:my-8 sm:space-y-8 sm:p-4">
       <h2 className="text-2xl font-bold sm:text-3xl">Career</h2>
 
       <ol className="space-y-3 sm:space-y-6">
