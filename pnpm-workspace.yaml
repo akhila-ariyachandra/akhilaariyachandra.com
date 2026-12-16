@@ -7,6 +7,9 @@ trustPolicy: no-downgrade
 
 trustPolicyIgnoreAfter: 43200 # 1 month
 
+trustPolicyExclude:
+  - "@pierre/theme@2.1.0"
+
 update:
   githubActionsServer: true
 
