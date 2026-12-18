@@ -1,20 +1,22 @@
 {
   "skills": {
     "next-bundle-optimizer": {
-      "computedHash": "2a2d38e9ba5476f6eef7a86cc1531801b454fdcd5ee8b96745973e01b5d25397",
+      "commit": "86df940dd96bdf5a70666a81e85001663db55302",
+      "computedHash": "8ef981aad74d41ef05808d2a4147a0e741126203b6144594e59fef541d68eba8",
       "skillPath": "skills/next-bundle-optimizer/SKILL.md",
       "source": "vercel/next.js",
       "sourceType": "github"
     },
     "ui-sdk": {
-      "commit": "aba5a0ef85cc9eab6c55b237b4012e36c406a380",
-      "computedHash": "06f3b3898dc01a3afa482fa182bfa4bc37a849c17aebb34b4caeb0b829fc9f28",
+      "commit": "c6507be6c850ecf69147101ec01d8b8aeff181c6",
+      "computedHash": "68067a014d29174e27b80de46e3525dae8c5c9930a33d70b1a6aa9b6ddd50abd",
       "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
       "source": "vercel-labs/ui",
       "sourceType": "github"
     },
     "varlock": {
-      "computedHash": "",
+      "commit": "590cf73e60ae90bd994ce2fe83907847a9d07da9",
+      "computedHash": "4f3e6c5a0d14b423e905561020a9dcfa77cfe8b645fe448b6edcdb1681b42949",
       "skillPath": "skills/varlock/SKILL.md",
       "source": "dmno-dev/varlock",
       "sourceType": "github"
