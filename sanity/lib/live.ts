@@ -2,12 +2,9 @@
 // Before using it, import and render "<SanityLive />" in your layout, see
 // https://github.com/sanity-io/next-sanity#live-content-api for more information.
 import { type QueryParams } from "next-sanity";
-import {
-  defineLive,
-  type LivePerspective,
-  resolvePerspectiveFromCookies,
-} from "next-sanity/live";
+import { defineLive, type LivePerspective, resolvePerspectiveFromCookies } from "next-sanity/live";
 import { cookies, draftMode } from "next/headers";
+
 import { client } from "./client";
 import { token } from "./token";
 
@@ -37,9 +34,13 @@ export async function getDynamicFetchOptions(): Promise<DynamicFetchOptions> {
 }
 
 // For usage within generateStaticParams
-export async function sanityFetchStaticParams<
-  const QueryString extends string,
->({ query, params = {} }: { query: QueryString; params?: QueryParams }) {
+export async function sanityFetchStaticParams<const QueryString extends string>({
+  query,
+  params = {},
+}: {
+  query: QueryString;
+  params?: QueryParams;
+}) {
   "use cache";
 
   const { data } = await sanityFetch({

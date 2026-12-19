@@ -1,6 +1,8 @@
-import { Button } from "@/components/button";
 import { useIsPresentationTool } from "next-sanity/hooks";
 import { useTransition } from "react";
+
+import { Button } from "@/components/button";
+
 import { disableDraftMode } from "./actions";
 
 const DisableDraftModeButton = () => {
@@ -19,11 +21,7 @@ const DisableDraftModeButton = () => {
   };
 
   return (
-    <Button
-      className="fixed right-4 bottom-4"
-      onClick={disable}
-      disabled={pending}
-    >
+    <Button className="fixed right-4 bottom-4" onClick={disable} disabled={pending}>
       {pending ? "Disabling..." : "Disable Draft Mode"}
     </Button>
   );

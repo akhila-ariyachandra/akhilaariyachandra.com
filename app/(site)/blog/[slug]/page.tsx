@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
 import BlogPost from "@/components/blog/blog-post";
 import { PRODUCTION_URL } from "@/lib/constants";
 import {
@@ -6,8 +9,6 @@ import {
   sanityFetchStaticParams,
 } from "@/sanity/lib/live";
 import { POST_BY_SLUG_QUERY, POSTS_QUERY } from "@/sanity/lib/queries";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 
 export const ensureStatic = "prefetch";
 
@@ -27,10 +28,7 @@ export const generateStaticParams = async () => {
 export const generateMetadata = async ({
   params,
 }: PageProps<"/blog/[slug]">): Promise<Metadata> => {
-  const [{ slug }, { perspective }] = await Promise.all([
-    params,
-    getDynamicFetchOptions(),
-  ]);
+  const [{ slug }, { perspective }] = await Promise.all([params, getDynamicFetchOptions()]);
 
   const { data: post } = await sanityFetchMetadata({
     query: POST_BY_SLUG_QUERY,

@@ -1,14 +1,3 @@
-import { buttonVariants } from "@/components/button";
-import TypographyWrapper from "@/components/typography-wrapper";
-import { PRODUCTION_URL } from "@/lib/constants";
-import { type PERSONAL_INFO_QUERY_RESULT } from "@/sanity/generated/types";
-import { urlFor } from "@/sanity/lib/image";
-import {
-  getDynamicFetchOptions,
-  sanityFetch,
-  type DynamicFetchOptions,
-} from "@/sanity/lib/live";
-import { CAREERS_QUERY, PERSONAL_INFO_QUERY } from "@/sanity/lib/queries";
 import { type Route } from "next";
 import { PortableText, type InferComponents } from "next-sanity";
 import { ProfilePageJsonLd } from "next-seo";
@@ -16,6 +5,15 @@ import { draftMode } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+
+import { buttonVariants } from "@/components/button";
+import TypographyWrapper from "@/components/typography-wrapper";
+import { PRODUCTION_URL } from "@/lib/constants";
+import { type PERSONAL_INFO_QUERY_RESULT } from "@/sanity/generated/types";
+import { urlFor } from "@/sanity/lib/image";
+import { getDynamicFetchOptions, sanityFetch, type DynamicFetchOptions } from "@/sanity/lib/live";
+import { CAREERS_QUERY, PERSONAL_INFO_QUERY } from "@/sanity/lib/queries";
+
 import Career from "./career";
 
 const HomePage = async () => {
@@ -25,11 +23,7 @@ const HomePage = async () => {
     <>
       {isDraftMode ? (
         <Suspense
-          fallback={
-            <div className="text-zinc-600 dark:text-zinc-300">
-              Loading About...
-            </div>
-          }
+          fallback={<div className="text-zinc-600 dark:text-zinc-300">Loading About...</div>}
         >
           <DynamicAbout />
         </Suspense>
@@ -76,9 +70,7 @@ const CachedAbout = async ({ perspective, stega }: DynamicFetchOptions) => {
 
       <h1 className="mb-4 text-3xl sm:mb-5 sm:text-4xl">
         Hi, I&apos;m{" "}
-        <span className="font-black text-accent dark:text-accent-dark">
-          Akhila Ariyachandra
-        </span>
+        <span className="font-black text-accent dark:text-accent-dark">Akhila Ariyachandra</span>
       </h1>
 
       <TypographyWrapper>
@@ -100,20 +92,13 @@ const CachedAbout = async ({ perspective, stega }: DynamicFetchOptions) => {
                     return null;
                   }
 
-                  const firstLetter =
-                    latestJob.position.toLowerCase().at(0) ?? "";
+                  const firstLetter = latestJob.position.toLowerCase().at(0) ?? "";
 
                   return (
                     <>
-                      {["a", "e", "i", "o", "u"].includes(firstLetter)
-                        ? "an"
-                        : "a"}{" "}
+                      {["a", "e", "i", "o", "u"].includes(firstLetter) ? "an" : "a"}{" "}
                       {latestJob.position} at{" "}
-                      <a
-                        href={latestJob.company.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      <a href={latestJob.company.url} target="_blank" rel="noopener noreferrer">
                         {latestJob.company.name}
                       </a>
                     </>
@@ -146,9 +131,7 @@ const CachedAbout = async ({ perspective, stega }: DynamicFetchOptions) => {
                   );
                 },
               },
-            } satisfies InferComponents<
-              NonNullable<PERSONAL_INFO_QUERY_RESULT>["about"]
-            >
+            } satisfies InferComponents<NonNullable<PERSONAL_INFO_QUERY_RESULT>["about"]>
           }
         />
       </TypographyWrapper>

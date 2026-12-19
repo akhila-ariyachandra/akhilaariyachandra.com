@@ -1,5 +1,6 @@
-import { PRODUCTION_URL } from "@/lib/constants";
 import type { MetadataRoute } from "next";
+
+import { PRODUCTION_URL } from "@/lib/constants";
 
 const robots = (): MetadataRoute.Robots => {
   return {

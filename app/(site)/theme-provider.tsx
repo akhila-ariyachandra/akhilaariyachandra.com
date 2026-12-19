@@ -1,15 +1,8 @@
 "use client";
 
-import {
-  ThemeProvider as NextThemesProvider,
-  type ThemeProviderProps,
-} from "next-themes";
+import { ThemeProvider as NextThemesProvider, type ThemeProviderProps } from "next-themes";
 
-const ThemeProvider = ({
-  children,
-  scriptProps,
-  ...props
-}: ThemeProviderProps) => {
+const ThemeProvider = ({ children, scriptProps, ...props }: ThemeProviderProps) => {
   return (
     <NextThemesProvider
       {...props}

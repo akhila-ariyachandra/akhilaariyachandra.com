@@ -1,11 +1,12 @@
 "use client";
 
-import { Button, buttonVariants } from "@/components/button";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { Suspense, use } from "react";
 import { browser } from "react-dom";
 import { FaCircle, FaMoon, FaSun } from "react-icons/fa6";
+
+import { Button, buttonVariants } from "@/components/button";
 
 const Header = () => {
   return (
@@ -52,9 +53,7 @@ const ThemeToggle = () => {
     <Button size="icon" onClick={themeToggle}>
       {resolvedTheme === "light" ? <FaMoon /> : <FaSun />}
 
-      <span className="sr-only">
-        {resolvedTheme === "light" ? "Dark mode" : "Light mode"}
-      </span>
+      <span className="sr-only">{resolvedTheme === "light" ? "Dark mode" : "Light mode"}</span>
     </Button>
   );
 };

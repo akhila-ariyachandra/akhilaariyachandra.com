@@ -28,7 +28,7 @@ jobs:
         run: pnpm run knip
 
       - name: Check formatting
-        run: pnpm run prettier:check
+        run: pnpm run format:check
 
       - name: Type checking
         run: pnpm run typecheck

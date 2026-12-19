@@ -13,9 +13,7 @@ const ErrorPage = (props: {
     <div className="neobrutalism-container p-3 sm:p-4">
       <Title>Error</Title>
 
-      <p className="text-base sm:text-lg">
-        Something went wrong. Maybe try refreshing the page?
-      </p>
+      <p className="text-base sm:text-lg">Something went wrong. Maybe try refreshing the page?</p>
     </div>
   );
 };

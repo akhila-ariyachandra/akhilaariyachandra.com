@@ -1,35 +1,23 @@
 {
   "name": "akhilaariyachandra.com",
   "version": "4.0.0",
+  "private": true,
   "description": "The code for akhilaariyachandra.com",
+  "license": "MIT",
+  "author": "Akhila Ariyachandra <akhila_ariyachandra@live.com>",
   "repository": {
     "type": "git",
     "url": "https://github.com/akhila-ariyachandra/akhilaariyachandra.com.git"
   },
-  "author": "Akhila Ariyachandra <akhila_ariyachandra@live.com>",
-  "license": "MIT",
-  "private": true,
-  "packageManager": "pnpm@12.29.0",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.29.0",
-      "onFail": "download"
-    },
-    "runtime": {
-      "name": "node",
-      "version": "^26.15.0",
-      "onFail": "download"
-    }
-  },
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
-    "prettier:format": "prettier --write \"**/*.{ts,tsx,js,md,css,yaml}\"",
-    "prettier:check": "prettier --check \"**/*.{ts,tsx,js,md,css,yaml}\"",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "sanity:typegen": "sanity schema extract --path=sanity/generated/schema.json --enforce-required-fields --force && sanity typegen generate",
     "knip": "varlock run -- knip",
     "test:e2e": "playwright test"
@@ -79,15 +67,25 @@
     "@types/react-dom": "19.3.0",
     "eslint": "10.16.0",
     "eslint-config-next": "16.5.1",
-    "eslint-config-prettier": "10.2.0",
     "eslint-plugin-playwright": "2.12.2",
     "knip": "6.55.0",
+    "oxfmt": "0.83.0",
     "postcss": "8.5.34",
-    "prettier": "3.10.2",
-    "prettier-plugin-organize-imports": "4.3.0",
-    "prettier-plugin-tailwindcss": "0.8.1",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0"
-  }
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^26.15.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0"
 }

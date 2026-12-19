@@ -1,13 +1,7 @@
 import dayjs from "dayjs";
 import advancedFormat from "dayjs/plugin/advancedFormat";
 import { createElement, type ReactNode } from "react";
-import {
-  FaExclamation,
-  FaImage,
-  FaPen,
-  FaRegRectangleXmark,
-  FaVideo,
-} from "react-icons/fa6";
+import { FaExclamation, FaImage, FaPen, FaRegRectangleXmark, FaVideo } from "react-icons/fa6";
 import { MdHorizontalRule } from "react-icons/md";
 import { SiCodesandbox } from "react-icons/si";
 import { defineField, defineType } from "sanity";
@@ -55,8 +49,7 @@ export const postType = defineType({
       type: "boolean",
       validation: (Rule) => Rule.required(),
       initialValue: false,
-      description:
-        "Hide the post from the main blog and prevent it from being indexed",
+      description: "Hide the post from the main blog and prevent it from being indexed",
     }),
     defineField({
       name: "content",
@@ -128,20 +121,14 @@ export const postType = defineType({
             }) => {
               const text =
                 content
-                  ?.map(
-                    (block) =>
-                      block.children
-                        ?.map((child) => child.text ?? "")
-                        .join("") ?? "",
-                  )
+                  ?.map((block) => block.children?.map((child) => child.text ?? "").join("") ?? "")
                   .join(" ") ?? "";
 
               const typeLabel = type ?? "default";
 
               return {
                 title: text.slice(0, 100),
-                subtitle:
-                  typeLabel.charAt(0).toUpperCase() + typeLabel.slice(1),
+                subtitle: typeLabel.charAt(0).toUpperCase() + typeLabel.slice(1),
               };
             },
           },
@@ -256,8 +243,7 @@ export const postType = defineType({
               type: "boolean",
               initialValue: false,
               fieldset: "options",
-              description:
-                "Automatically plays the video (muted) when it's in view",
+              description: "Automatically plays the video (muted) when it's in view",
               validation: (rule) => rule.required(),
             }),
             defineField({
@@ -302,9 +288,7 @@ export const postType = defineType({
                 media: playbackId
                   ? createElement("img", {
                       src: `https://image.mux.com/${playbackId}/thumbnail.png?width=160${
-                        typeof thumbTime === "number"
-                          ? `&time=${String(thumbTime)}`
-                          : ""
+                        typeof thumbTime === "number" ? `&time=${String(thumbTime)}` : ""
                       }`,
                       alt: "",
                     })

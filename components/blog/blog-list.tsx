@@ -1,9 +1,3 @@
-import {
-  type DynamicFetchOptions,
-  getDynamicFetchOptions,
-  sanityFetch,
-} from "@/sanity/lib/live";
-import { POSTS_QUERY } from "@/sanity/lib/queries";
 import dayjs from "dayjs";
 import advancedFormat from "dayjs/plugin/advancedFormat";
 import { type Route } from "next";
@@ -11,6 +5,9 @@ import { stegaClean } from "next-sanity";
 import { draftMode } from "next/headers";
 import Link from "next/link";
 import { Suspense } from "react";
+
+import { type DynamicFetchOptions, getDynamicFetchOptions, sanityFetch } from "@/sanity/lib/live";
+import { POSTS_QUERY } from "@/sanity/lib/queries";
 
 dayjs.extend(advancedFormat);
 
@@ -29,13 +26,7 @@ const BlogList = async ({ archived = false }: BlogListProps) => {
     );
   }
 
-  return (
-    <CachedPostsList
-      perspective="published"
-      stega={false}
-      archived={archived}
-    />
-  );
+  return <CachedPostsList perspective="published" stega={false} archived={archived} />;
 };
 
 export default BlogList;
@@ -67,9 +58,7 @@ const CachedPostsList = async ({
       {posts.map((post) => (
         <li key={post._id}>
           <Link
-            href={stegaClean(
-              `/blog/${archived ? "archive/" : ""}${post.slug.current}` as Route,
-            )}
+            href={stegaClean(`/blog/${archived ? "archive/" : ""}${post.slug.current}` as Route)}
             className="block text-xl font-semibold text-balance text-accent hover:underline sm:text-2xl dark:text-accent-dark"
             prefetch
           >
@@ -77,9 +66,7 @@ const CachedPostsList = async ({
           </Link>
 
           <div className="text-sm sm:text-base">
-            <time dateTime={post.posted}>
-              {dayjs(post.posted).format("Do MMMM YYYY")}
-            </time>
+            <time dateTime={post.posted}>{dayjs(post.posted).format("Do MMMM YYYY")}</time>
           </div>
         </li>
       ))}

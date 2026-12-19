@@ -11,8 +11,7 @@
   --color-accent: var(--color-green-700);
   --color-accent-dark: var(--color-green-500);
 
-  --shadow-neobrutalism: var(--spacing) var(--spacing) 0px 0px
-    var(--color-black);
+  --shadow-neobrutalism: var(--spacing) var(--spacing) 0px 0px var(--color-black);
 }
 
 @utility theme-transition {

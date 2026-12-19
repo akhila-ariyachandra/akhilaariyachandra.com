@@ -1,6 +1,3 @@
-import DisableDraftMode from "@/components/disable-draft-mode";
-import { PRODUCTION_URL } from "@/lib/constants";
-import { SanityLive } from "@/sanity/lib/live";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { cn } from "cn";
@@ -11,6 +8,11 @@ import { DM_Sans } from "next/font/google";
 import { draftMode } from "next/headers";
 import Link from "next/link";
 import { type ReactNode } from "react";
+
+import DisableDraftMode from "@/components/disable-draft-mode";
+import { PRODUCTION_URL } from "@/lib/constants";
+import { SanityLive } from "@/sanity/lib/live";
+
 import "./globals.css";
 import Header from "./header";
 import ThemeProvider from "./theme-provider";
@@ -68,9 +70,7 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
         <ThemeProvider attribute="class" defaultTheme="system">
           <Header />
 
-          <main className="mx-auto w-full max-w-4xl flex-1 p-3 sm:p-4">
-            {children}
-          </main>
+          <main className="mx-auto w-full max-w-4xl flex-1 p-3 sm:p-4">{children}</main>
 
           <Footer />
 
@@ -110,10 +110,7 @@ const Footer = async () => {
     <footer className="mx-auto w-full max-w-4xl p-3 sm:p-4">
       <div className="neobrutalism-container p-3 text-sm sm:p-4 sm:text-base">
         &copy; {year}{" "}
-        <Link
-          href="/"
-          className="font-semibold text-accent hover:underline dark:text-accent-dark"
-        >
+        <Link href="/" className="font-semibold text-accent hover:underline dark:text-accent-dark">
           Akhila Ariyachandra
         </Link>
       </div>

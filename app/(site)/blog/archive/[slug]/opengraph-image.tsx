@@ -1,10 +1,11 @@
+import type { Route } from "next";
+import { notFound } from "next/navigation";
+
 import { getOgImage } from "@/lib/og-image";
 import { client } from "@/sanity/lib/client";
 import { getDynamicFetchOptions } from "@/sanity/lib/live";
 import { POST_BY_SLUG_QUERY } from "@/sanity/lib/queries";
 import { token } from "@/sanity/lib/token";
-import type { Route } from "next";
-import { notFound } from "next/navigation";
 
 // Image metadata
 export const alt = "Akhila Ariyachandra's Blog Archive";
@@ -17,10 +18,7 @@ export const contentType = "image/png";
 
 // Image generation
 const Image = async ({ params }: PageProps<"/blog/[slug]">) => {
-  const [{ slug }, { perspective }] = await Promise.all([
-    params,
-    getDynamicFetchOptions(),
-  ]);
+  const [{ slug }, { perspective }] = await Promise.all([params, getDynamicFetchOptions()]);
 
   const post = await client.fetch(
     POST_BY_SLUG_QUERY,
