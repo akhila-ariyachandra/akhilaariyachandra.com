@@ -1,18 +1,14 @@
-import { client } from "@/sanity/lib/client";
-import { urlFor } from "@/sanity/lib/image";
-import { PERSONAL_INFO_QUERY } from "@/sanity/lib/queries";
-import type { Route } from "next";
-import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const getOgImage = async ({
-  title,
-  pathname,
-}: {
-  title: string;
-  pathname: Route;
-}) => {
+import type { Route } from "next";
+import { ImageResponse } from "next/og";
+
+import { client } from "@/sanity/lib/client";
+import { urlFor } from "@/sanity/lib/image";
+import { PERSONAL_INFO_QUERY } from "@/sanity/lib/queries";
+
+export const getOgImage = async ({ title, pathname }: { title: string; pathname: Route }) => {
   const data = await client.fetch(PERSONAL_INFO_QUERY);
 
   const [dmSansMedium, dmSansSemiBold, dmSansBold] = await Promise.all([
@@ -41,9 +37,7 @@ export const getOgImage = async ({
         <h1 tw="text-7xl leading-none font-bold">{title}</h1>
 
         <div tw="flex shrink-0 flex-row items-end" style={{ gap: "1rem" }}>
-          <p tw="flex-1 text-3xl font-medium text-green-700">
-            akhilaariyachandra.com{pathname}
-          </p>
+          <p tw="flex-1 text-3xl font-medium text-green-700">akhilaariyachandra.com{pathname}</p>
 
           {!!data && ( // eslint-disable-next-line @next/next/no-img-element
             <img

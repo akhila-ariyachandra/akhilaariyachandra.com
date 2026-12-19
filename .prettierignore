@@ -1,7 +1,0 @@
-next-env.d.ts
-.next
-.vercel
-.eslint.json
-.vscode
-pnpm-lock.yaml
-env.d.ts

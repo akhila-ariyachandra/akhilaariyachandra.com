@@ -1,7 +1,6 @@
 import { defineQuery } from "next-sanity";
 
-export const CAREERS_QUERY =
-  defineQuery(`*[_type == "job"] | order(duration.start desc) {
+export const CAREERS_QUERY = defineQuery(`*[_type == "job"] | order(duration.start desc) {
   ...,
   company ->,
   technologies[] ->
@@ -36,8 +35,7 @@ export const HOME_PAGE_UPDATED_AT_QUERY = defineQuery(
   `*[_type in ["personalInfo", "job", "company", "technology"]]._updatedAt`,
 );
 
-export const RESUME_QUERY =
-  defineQuery(`*[_type == "personalInfo" && _id == "personalInfo"][0] {
+export const RESUME_QUERY = defineQuery(`*[_type == "personalInfo" && _id == "personalInfo"][0] {
   "url": resume.asset->url,
   "filename": resume.asset->originalFilename
 }`);

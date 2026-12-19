@@ -1,5 +1,6 @@
-import { getOgImage } from "@/lib/og-image";
 import type { Route } from "next";
+
+import { getOgImage } from "@/lib/og-image";
 
 // Image metadata
 export const alt = "Akhila Ariyachandra";

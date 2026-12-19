@@ -1,13 +1,3 @@
-import TypographyWrapper from "@/components/typography-wrapper";
-import { PRODUCTION_URL } from "@/lib/constants";
-import type { POST_BY_SLUG_QUERY_RESULT } from "@/sanity/generated/types";
-import { urlFor } from "@/sanity/lib/image";
-import {
-  type DynamicFetchOptions,
-  getDynamicFetchOptions,
-  sanityFetch,
-} from "@/sanity/lib/live";
-import { POST_BY_SLUG_QUERY } from "@/sanity/lib/queries";
 import { createBlurUp } from "@mux/blurup";
 import MuxPlayer from "@mux/mux-player-react/lazy";
 import { getImageDimensions } from "@sanity/asset-utils";
@@ -35,6 +25,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { type ComponentProps } from "react";
+
+import TypographyWrapper from "@/components/typography-wrapper";
+import { PRODUCTION_URL } from "@/lib/constants";
+import type { POST_BY_SLUG_QUERY_RESULT } from "@/sanity/generated/types";
+import { urlFor } from "@/sanity/lib/image";
+import { type DynamicFetchOptions, getDynamicFetchOptions, sanityFetch } from "@/sanity/lib/live";
+import { POST_BY_SLUG_QUERY } from "@/sanity/lib/queries";
+
 import OutdatedContentBanner from "./outdated-content-banner";
 
 dayjs.extend(advancedFormat);
@@ -74,14 +72,7 @@ const BlogPost = async ({
 
   const { slug } = await params;
 
-  return (
-    <CachedBlogPost
-      slug={slug}
-      perspective="published"
-      stega={false}
-      archived={archived}
-    />
-  );
+  return <CachedBlogPost slug={slug} perspective="published" stega={false} archived={archived} />;
 };
 
 export default BlogPost;
@@ -90,19 +81,9 @@ const DynamicBlogPost = async ({
   params,
   archived,
 }: Pick<PageProps<"/blog/[slug]">, "params"> & { archived: boolean }) => {
-  const [{ slug }, { perspective, stega }] = await Promise.all([
-    params,
-    getDynamicFetchOptions(),
-  ]);
+  const [{ slug }, { perspective, stega }] = await Promise.all([params, getDynamicFetchOptions()]);
 
-  return (
-    <CachedBlogPost
-      slug={slug}
-      perspective={perspective}
-      stega={stega}
-      archived={archived}
-    />
-  );
+  return <CachedBlogPost slug={slug} perspective={perspective} stega={stega} archived={archived} />;
 };
 
 const CachedBlogPost = async ({
@@ -110,8 +91,7 @@ const CachedBlogPost = async ({
   perspective,
   stega,
   archived,
-}: Awaited<PageProps<"/blog/[slug]">["params"]> &
-  DynamicFetchOptions & { archived: boolean }) => {
+}: Awaited<PageProps<"/blog/[slug]">["params"]> & DynamicFetchOptions & { archived: boolean }) => {
   "use cache";
 
   const { data: post } = await sanityFetch({
@@ -148,14 +128,10 @@ const CachedBlogPost = async ({
 
       <article className="neobrutalism-container">
         <header className="space-y-2 border-b-2 border-b-black bg-green-300 p-3 theme-transition sm:space-y-3 sm:p-4 dark:bg-green-900">
-          <h1 className="text-3xl font-bold text-balance sm:text-4xl">
-            {post.title}
-          </h1>
+          <h1 className="text-3xl font-bold text-balance sm:text-4xl">{post.title}</h1>
 
           <div className="text-base font-semibold sm:text-lg">
-            <time dateTime={post.posted}>
-              {dayjs(post.posted).format("Do MMMM YYYY")}
-            </time>
+            <time dateTime={post.posted}>{dayjs(post.posted).format("Do MMMM YYYY")}</time>
           </div>
         </header>
 
@@ -166,19 +142,18 @@ const CachedBlogPost = async ({
               {
                 types: {
                   code: ({ value }) => {
-                    const { htmlMarkup, title } =
-                      createHighlightedCodeBlockProps({
-                        highlighter,
-                        code: value.code ?? "",
-                        lang: stegaClean(value.language),
-                        title: value.filename,
-                        decorations: value.highlightedLines?.length
-                          ? value.highlightedLines.map((line) => ({
-                              lines: line,
-                              className: "th-line--highlighted",
-                            }))
-                          : undefined,
-                      });
+                    const { htmlMarkup, title } = createHighlightedCodeBlockProps({
+                      highlighter,
+                      code: value.code ?? "",
+                      lang: stegaClean(value.language),
+                      title: value.filename,
+                      decorations: value.highlightedLines?.length
+                        ? value.highlightedLines.map((line) => ({
+                            lines: line,
+                            className: "th-line--highlighted",
+                          }))
+                        : undefined,
+                    });
 
                     return (
                       <div className="not-prose my-4 overflow-hidden rounded border-2 border-black shadow-neobrutalism first:mt-0 last:mb-0">
@@ -204,14 +179,11 @@ const CachedBlogPost = async ({
                     const { width, height } = getImageDimensions(value.asset);
 
                     const darkImageAsset = value.darkImage?.asset;
-                    const darkSrc = darkImageAsset
-                      ? urlFor(darkImageAsset).url()
-                      : undefined;
+                    const darkSrc = darkImageAsset ? urlFor(darkImageAsset).url() : undefined;
                     let darkWidth: number | undefined = undefined;
                     let darkHeight: number | undefined = undefined;
                     if (darkImageAsset) {
-                      const { width, height } =
-                        getImageDimensions(darkImageAsset);
+                      const { width, height } = getImageDimensions(darkImageAsset);
 
                       darkWidth = width;
                       darkHeight = height;
@@ -224,10 +196,7 @@ const CachedBlogPost = async ({
                           width={width}
                           height={height}
                           alt={value.alt}
-                          className={cn(
-                            "mx-auto",
-                            !!darkImageAsset && "dark:hidden",
-                          )}
+                          className={cn("mx-auto", !!darkImageAsset && "dark:hidden")}
                         />
 
                         {!!darkSrc && !!darkWidth && !!darkHeight && (
@@ -286,9 +255,7 @@ const CachedBlogPost = async ({
                     );
                   },
                   horizontalLine: () => {
-                    return (
-                      <hr className="h-1 rounded-full border-0 bg-black dark:bg-white" />
-                    );
+                    return <hr className="h-1 rounded-full border-0 bg-black dark:bg-white" />;
                   },
                   video: async ({ value }) => {
                     const { asset } = value.video;
@@ -297,8 +264,9 @@ const CachedBlogPost = async ({
                       return null;
                     }
 
-                    const { blurDataURL, aspectRatio, width } =
-                      await createBlurUp(asset.playbackId);
+                    const { blurDataURL, aspectRatio, width } = await createBlurUp(
+                      asset.playbackId,
+                    );
 
                     // The lazy placeholder ships its own CSS (position, size) that
                     // outranks utility classes, so the player is sized inline to

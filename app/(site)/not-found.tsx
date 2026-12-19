@@ -1,7 +1,9 @@
-import Title from "@/components/title";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+import Title from "@/components/title";
+
 import confusedTravolta from "./confused-travolta.gif";
 
 export const metadata: Metadata = {
@@ -16,10 +18,7 @@ const NotFoundPage = () => {
 
       <p className="text-base sm:text-lg">
         {"You have reached a page that doesn't exist. "}
-        <Link
-          href="/"
-          className="font-semibold text-accent hover:underline dark:text-accent-dark"
-        >
+        <Link href="/" className="font-semibold text-accent hover:underline dark:text-accent-dark">
           Return Home
         </Link>
       </p>

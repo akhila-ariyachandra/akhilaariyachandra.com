@@ -3,7 +3,6 @@ import eslintReact from "@eslint-react/eslint-plugin";
 import eslint from "@eslint/js";
 import stylistic from "@stylistic/eslint-plugin";
 import nextVitals from "eslint-config-next/core-web-vitals";
-import eslintConfigPrettier from "eslint-config-prettier";
 import playwright from "eslint-plugin-playwright";
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
@@ -57,11 +56,11 @@ export default defineConfig(
     rules: {
       "@stylistic/padding-line-between-statements": [
         "error",
-        { blankLine: "always", prev: "*", next: "return" },
-        { blankLine: "always", prev: "directive", next: "*" },
-        { blankLine: "never", prev: "directive", next: "directive" },
-        { blankLine: "always", prev: "import", next: "*" },
-        { blankLine: "never", prev: "import", next: "import" },
+        { blankLine: "always", prev: "*", next: "return" }, // Before `return` statements
+        { blankLine: "always", prev: "directive", next: "*" }, // After directives (like `"use client"`)
+        { blankLine: "never", prev: "directive", next: "directive" }, // No blank lines between directives
+        { blankLine: "always", prev: "import", next: "*" }, // After import statements
+        { blankLine: "any", prev: "import", next: "import" }, // No blank lines between import statements
       ],
       "@stylistic/spaced-comment": "error",
       "@stylistic/jsx-self-closing-comp": "error",
@@ -73,14 +72,10 @@ export default defineConfig(
   eslintReact.configs["disable-conflict-eslint-plugin-react-hooks"],
   {
     files: ["**/*.{js,cjs,mjs}"],
-    extends: [
-      tseslint.configs.disableTypeChecked,
-      eslintReact.configs["disable-type-checked"],
-    ],
+    extends: [tseslint.configs.disableTypeChecked, eslintReact.configs["disable-type-checked"]],
   },
   {
     files: ["e2e/**"],
     extends: [playwright.configs["flat/recommended"]],
   },
-  eslintConfigPrettier,
 );

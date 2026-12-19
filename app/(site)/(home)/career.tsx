@@ -1,12 +1,3 @@
-import { buttonVariants } from "@/components/button";
-import TypographyWrapper from "@/components/typography-wrapper";
-import { urlFor } from "@/sanity/lib/image";
-import {
-  type DynamicFetchOptions,
-  getDynamicFetchOptions,
-  sanityFetch,
-} from "@/sanity/lib/live";
-import { CAREERS_QUERY } from "@/sanity/lib/queries";
 import { cn } from "cn";
 import dayjs from "dayjs";
 import { PortableText } from "next-sanity";
@@ -14,6 +5,12 @@ import { cacheLife } from "next/cache";
 import { draftMode } from "next/headers";
 import Image from "next/image";
 import { Suspense } from "react";
+
+import { buttonVariants } from "@/components/button";
+import TypographyWrapper from "@/components/typography-wrapper";
+import { urlFor } from "@/sanity/lib/image";
+import { type DynamicFetchOptions, getDynamicFetchOptions, sanityFetch } from "@/sanity/lib/live";
+import { CAREERS_QUERY } from "@/sanity/lib/queries";
 
 const Career = async () => {
   const { isEnabled: isDraftMode } = await draftMode();
@@ -66,9 +63,7 @@ const CachedCareer = async ({ perspective, stega }: DynamicFetchOptions) => {
               />
 
               <div className="flex-1">
-                <h3 className="text-xl font-semibold sm:text-2xl">
-                  {job.position}
-                </h3>
+                <h3 className="text-xl font-semibold sm:text-2xl">{job.position}</h3>
 
                 <a
                   href={job.company.url}
@@ -144,10 +139,7 @@ const JobDuration = async ({
 
   return (
     <div className={cn("text-sm sm:text-base", className)}>
-      <time dateTime={startDate.format("YYYY-MM-DD")}>
-        {startDate.format("MMMM YYYY")}
-      </time>{" "}
-      to{" "}
+      <time dateTime={startDate.format("YYYY-MM-DD")}>{startDate.format("MMMM YYYY")}</time> to{" "}
       <time dateTime={endDate.format("YYYY-MM-DD")}>
         {end ? endDate.format("MMMM YYYY") : "Present"}
       </time>

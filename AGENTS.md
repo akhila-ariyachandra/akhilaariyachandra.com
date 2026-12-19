@@ -30,7 +30,7 @@ Before using ui-sdk, follow the `ui-sdk` skill if it's installed, and read `node
 Make sure to run the quality checks after doing any changes.
 
 - `pnpm knip`
-- `pnpm prettier:format`
+- `pnpm format`
 - `pnpm typecheck`
 - `pnpm lint`
 

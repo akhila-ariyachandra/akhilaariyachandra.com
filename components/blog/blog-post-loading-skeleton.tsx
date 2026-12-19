@@ -1,11 +1,8 @@
 import Skeleton from "@/components/skeleton";
+
 import OutdatedContentBanner from "./outdated-content-banner";
 
-const BlogPostLoadingSkeleton = ({
-  archived = false,
-}: {
-  archived?: boolean;
-}) => {
+const BlogPostLoadingSkeleton = ({ archived = false }: { archived?: boolean }) => {
   return (
     <>
       {archived && <OutdatedContentBanner />}

@@ -37,10 +37,12 @@ export const jobType = defineType({
           type: "date",
           validation: (Rule) =>
             Rule.custom((end, context) => {
-              const start = (context.parent as { start?: string } | undefined)
-                ?.start;
+              const start = (context.parent as { start?: string } | undefined)?.start;
 
-              if (!start || !end) return true; // let `.required()` handle empties
+              // let `.required()` handle empties
+              if (!start || !end) {
+                return true;
+              }
 
               if (end <= start) {
                 return "End date must be after start date";
